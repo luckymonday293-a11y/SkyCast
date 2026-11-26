@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="SkyCast - Check current weather conditions anywhere.">
+
+    <title>SkyCast | Weather Application</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">☀</span>
+                <span>SkyCast</span>
+            </a>
+
+            <span class="header-label">CURRENT WEATHER</span>
+
+        </header>
+
+
+        <!-- MAIN SECTION -->
+        <section class="weather-section">
+
+            <div class="intro">
+
+                <p class="eyebrow">WEATHER AT A GLANCE</p>
+
+                <h1>
+                    How's the weather<br>
+                    looking today?
+                </h1>
+
+                <p class="intro-text">
+                    Get current weather conditions for any location.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH FORM -->
+            <form class="search-form" id="searchForm">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    aria-label="Enter city name"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="searchButton">
+                    Search
+                </button>
+
+            </form>
+
+
+            <!-- STATUS MESSAGE -->
+            <p
+                class="status-message"
+                id="statusMessage"
+                aria-live="polite"
+            >
+                Search for a city to see its current weather.
+            </p>
+
+
+            <!-- LOADING SKELETON -->
+            <section
+                class="weather-card skeleton-card"
+                id="loadingSkeleton"
+                aria-label="Loading weather information"
+                aria-hidden="true"
+                hidden
+            >
+
+                <div class="skeleton-top">
+
+                    <div class="skeleton-location">
+
+                        <div class="skeleton skeleton-label"></div>
+
+                        <div class="skeleton skeleton-city"></div>
+
+                        <div class="skeleton skeleton-date"></div>
+
+                    </div>
+
+                    <div class="skeleton skeleton-icon"></div>
+
+                </div>
+
+
+                <div class="skeleton-temperature-area">
+
+                    <div class="skeleton skeleton-temperature"></div>
+
+                    <div class="skeleton skeleton-condition"></div>
+
+                    <div class="skeleton skeleton-feels"></div>
+
+                </div>
+
+
+                <div class="weather-divider"></div>
+
+
+                <div class="weather-details">
+
+                    <div class="detail-item">
+                        <div class="skeleton skeleton-detail-icon"></div>
+
+                        <div class="skeleton-detail-text">
+                            <div class="skeleton skeleton-detail-label"></div>
+                            <div class="skeleton skeleton-detail-value"></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="skeleton skeleton-detail-icon"></div>
+
+                        <div class="skeleton-detail-text">
+                            <div class="skeleton skeleton-detail-label"></div>
+                            <div class="skeleton skeleton-detail-value"></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="skeleton skeleton-detail-icon"></div>
+
+                        <div class="skeleton-detail-text">
+                            <div class="skeleton skeleton-detail-label"></div>
+                            <div class="skeleton skeleton-detail-value"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER RESULT CARD -->
+            <section
+                class="weather-card"
+                id="weatherCard"
+                aria-label="Current weather"
+                hidden
+            >
+
+                <div class="weather-top">
+
+                    <div>
+
+                        <p class="card-label">CURRENT WEATHER</p>
+
+                        <h2 id="locationName">--</h2>
+
+                        <p class="date-text" id="weatherDate">
+                            --
+                        </p>
+
+                    </div>
+
+                    <div class="weather-symbol" id="weatherIcon">
+                        🌤️
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPERATURE -->
+                <div class="temperature-area">
+
+                    <div class="temperature">
+
+                        <span id="temperature">--</span>
+
+                        <span class="degree">°C</span>
+
+                    </div>
+
+                    <p class="condition" id="weatherCondition">
+                        --
+                    </p>
+
+                    <p class="feels-like">
+                        Feels like
+                        <strong id="feelsLike">--°C</strong>
+                    </p>
+
+                </div>
+
+
+                <div class="weather-divider"></div>
+
+
+                <!-- WEATHER DETAILS -->
+                <div class="weather-details">
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            💧
+                        </div>
+
+                        <div>
+
+                            <p class="detail-label">
+                                Humidity
+                            </p>
+
+                            <h3>
+                                <span id="humidity">--</span>
+                                <small>%</small>
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            🌬️
+                        </div>
+
+                        <div>
+
+                            <p class="detail-label">
+                                Wind speed
+                            </p>
+
+                            <h3>
+                                <span id="windSpeed">--</span>
+                                <small>km/h</small>
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+                            🌡️
+                        </div>
+
+                        <div>
+
+                            <p class="detail-label">
+                                Feels like
+                            </p>
+
+                            <h3>
+                                <span id="feelsLikeDetail">--</span>
+                                <small>°C</small>
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ERROR MESSAGE -->
+            <div class="error-message" id="errorMessage" hidden>
+                <span>⚠️</span>
+                <p id="errorText"></p>
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <p>
+                    Weather data powered by
+                    <strong>Open-Meteo</strong>
+                </p>
+
+                <p>
+                    Built with HTML, CSS & JavaScript
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
